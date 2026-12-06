@@ -1,0 +1,31 @@
+{
+  "baseCommit": "c3afc9ae3845869d8f6789861357b874582b6d16",
+  "review": "BAY Mission 2 owner-approved reviewed source changes; prior round-25 baseline retained. No catalogue or policy changes.",
+  "files": {
+    "src/directory-json-export.js": {
+      "beforeSha256": "506267611a9a6460599069eb0220d908654b4dd618b8a142fae78bde95545295",
+      "afterSha256": "eede1ee5e37d8c7ac1ed39b42e0a2042b55e8625ee459d7858b54a4cbbc28ca7",
+      "reason": "Date-stamped filtered JSON export; unchanged export data"
+    },
+    "src/evidence-input.js": {
+      "beforeSha256": "d5d8558b4b5c3cfcaf6c75cfc000fda35291892be567b267f332e309d273c8a4",
+      "afterSha256": "6eea1939b2933496accae53d5f60f1f5aa237136bde47b9e2cca4d0140202811",
+      "reason": "Native source help linked without changing URL validation"
+    },
+    "src/legacy-browse.js": {
+      "beforeSha256": "9a51dcc2bfce48d2933f25268313443bef1cee0e1ae2b369f80f524739044369",
+      "afterSha256": "5ff2478e9c5c021371ab28405166de5b4b3a208bf3940f984f7f26a81443c4e6",
+      "reason": "Avoid directory redirects; preserve page and filter parameters"
+    },
+    "src/research-quality.js": {
+      "beforeSha256": "4f0d490fa80e2bfe968a3348e766c2b25ca716da507e2a73c79f28c6b29fc840",
+      "afterSha256": "3621ca76f580cf5b9a73d1fa04d141821ef768ca7428b64a9ad39cd82415f906",
+      "reason": "Flag ambiguous nonempty date labels without duplicating explicit unverified-date flags"
+    },
+    "src/research-search.js": {
+      "beforeSha256": "7d67aa0df7adc1eab0ffd0922bdbfc72d3222211e405373840a29b87b138db44",
+      "afterSha256": "0c50d925f4b61edbb7cc8757bc0d3a46cb1265f6e023a82f8d1f50c60420ac6c",
+      "reason": "Search existing source URLs and tags in addition to prior fields"
+    }
+  }
+}
