@@ -33,7 +33,8 @@
       url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type: 'application/json;charset=utf-8'}));
       link = document.createElement('a');
       link.href = url;
-      link.download = 'microportmap-filtered-projects.json';
+      const ts = payload.exportedAt.slice(0, 10).replace(/-/g, '');
+      link.download = 'microportmap-filtered-projects-' + ts + '.json';
       document.body.appendChild(link);
       link.click();
       status.textContent = records.length + (records.length === 1 ? ' record: JSON download requested.' : ' records: JSON download requested.') + ' Your browser controls file saving.';

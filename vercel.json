@@ -1,10 +1,5 @@
 {
   "framework": null,
   "buildCommand": "python3 scripts/build_catalogue.py",
-  "outputDirectory": "dist",
-  "git": {
-    "deploymentEnabled": {
-      "bay/release-m2-c0d38075d946": false
-    }
-  }
+  "outputDirectory": "dist"
 }

@@ -26,6 +26,7 @@
       if (record.approximateMapPoint == null) flags.push('Missing map point');
       else if (!coordinatesOK(record)) flags.push('Invalid map point');
       if (dateMarkedUnverified(record)) flags.push('Report date explicitly marked unverified');
+      if (present(record.reportDateLabel) && !/\b\d{4}\b/.test(String(record.reportDateLabel))) flags.push('Report date missing year');
       return {record, flags};
     });
   }
