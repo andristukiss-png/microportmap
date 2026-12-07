@@ -24,8 +24,8 @@
     },
     "src/research-search.js": {
       "beforeSha256": "7d67aa0df7adc1eab0ffd0922bdbfc72d3222211e405373840a29b87b138db44",
-      "afterSha256": "0c50d925f4b61edbb7cc8757bc0d3a46cb1265f6e023a82f8d1f50c60420ac6c",
-      "reason": "Search existing source URLs and tags in addition to prior fields"
+      "afterSha256": "7d67aa0df7adc1eab0ffd0922bdbfc72d3222211e405373840a29b87b138db44",
+      "reason": "Proposed search expansion deferred after existing cross-view regressions; exact original scope restored."
     }
   }
 }

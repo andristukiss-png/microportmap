@@ -63,6 +63,10 @@ bay_review=json.loads(Path('checks/bay-mission-2-reviewed-scripts.json').read_te
 assert bay_review['baseCommit']=='c3afc9ae3845869d8f6789861357b874582b6d16'
 bay_scripts=bay_review['files']
 assert set(bay_scripts)=={"src/directory-json-export.js","src/evidence-input.js","src/legacy-browse.js","src/research-quality.js","src/research-search.js"}
+bay_styles=json.loads(Path('checks/bay-mission-3-reviewed-styles.json').read_text())
+assert bay_styles['baseCommit']==bay_review['baseCommit']
+assert set(bay_styles['files'])=={'src/cluster-access.css','src/marker-clusters.css','src/passport-refresh.css','src/research-tools.css'}
+assert set(bay_styles['files']).isdisjoint(bay_scripts)
 for path,digest in baseline.items():
  # Lookup and directory scripts were intentionally revised; pin reviewed bytes
  # while retaining the original baseline for every other file.
@@ -84,10 +88,16 @@ for path,digest in baseline.items():
   assert approved['beforeSha256']==digest,path
   assert re.fullmatch(r'[0-9a-f]{64}',approved['afterSha256']),path
   digest=approved['afterSha256']
+ if path in bay_styles['files']:
+  approved=bay_styles['files'][path]
+  assert approved['beforeSha256']==digest,path
+  assert re.fullmatch(r'[0-9a-f]{64}',approved['afterSha256']),path
+  digest=approved['afterSha256']
  p=Path(path)
  if p.suffix!='.html':
   content=p.read_bytes()
   assert hashlib.sha256(content).hexdigest()==digest,path
 subprocess.run(['node','checks/bay-mission-2.cjs'],check=True)
+subprocess.run(['node','checks/bay-mission-3.cjs'],check=True)
 Path('checks/site-navigation-results.json').write_text(json.dumps({'pages':len(results),'passed':len(results),'projectCycle':50,'sourceFileCount':len([p for p in root.rglob('*') if p.is_file()]),'tests':results,'unverified':['Actual mobile/device rendering']},indent=2)+'\n')
 print('PASS: 72 pages, one fixed rail + four internal banners each, active states, no self-card links, 50-project discovery cycle, reviewed privacy/cookie copy and original project/data/CSS preserved')

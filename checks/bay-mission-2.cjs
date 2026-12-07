@@ -5,13 +5,14 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const run=(path,ctx)=>vm.runInNewContext(fs.readFileSync(path,'utf8'),ctx);
 const baseRecord={id:'reviewed',name:'Reviewed example',country:'Spain',reportedOperator:'Example',verificationStatus:'Source-reported',reportedEquipment:'Unspecified',locationPrecision:'Approximate',description:'Public example',infrastructureType:'Research',source:{url:'https://example.com/report',name:'Example source'},approximateMapPoint:{latitude:39,longitude:-1},reportDateLabel:'2025'};
-// Search: normal fields and existing name folding are unchanged; tags and source URL added.
+// Search expansion held after cross-view regressions. Preserve original query scope.
 const search={window:{}};
 run('src/research-search.js',search);
 const match=search.window.MicroportSearch.matches;
 assert(match(baseRecord,'spain reviewed'));
-assert(match({...baseRecord,name:'École',tags:['Medical','Research']},'ecole medical'));
-assert(match(baseRecord,'example.com/report'));
+assert(match({...baseRecord,name:'École'},'ecole'));
+assert(!match({...baseRecord,name:'École',tags:['Medical','Research']},'ecole medical'));
+assert(!match(baseRecord,'example.com/report'));
 assert(match({...baseRecord,source:'Text source'},'text source'));
 assert(!match(baseRecord,'nonexistent-query'));
 assert(match(baseRecord,''));
@@ -80,4 +81,4 @@ assert(link.clicked&&link.removed);
 assert.equal(timer,30000);
 assert.equal(revoked,'blob:test');
 assert(status.textContent.includes('download requested'));
-console.log('PASS: BAY Mission 2 search, date-label baseline, legacy navigation, source URL validation, and exact dated JSON export');
+console.log('PASS: BAY Mission 2 preserved search scope, date-label baseline, legacy navigation, source URL validation, and exact dated JSON export');

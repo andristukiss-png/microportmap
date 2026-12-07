@@ -1,0 +1,26 @@
+{
+  "baseCommit": "c3afc9ae3845869d8f6789861357b874582b6d16",
+  "review": "Mission 3 reviewed presentation only; existing catalogue, policy and preservation baselines unchanged.",
+  "files": {
+    "src/cluster-access.css": {
+      "beforeSha256": "172af9afe85afa5ac516b5bc560f249a5126e08a2d81afaae4659425b9a52cf6",
+      "afterSha256": "db66b9f7eef323ec764baa643e57c6d96a652a3d8dd047f96329eb832e7f10ea",
+      "reason": "High-contrast keyboard focus and list spacing"
+    },
+    "src/marker-clusters.css": {
+      "beforeSha256": "42a64ada8706da72d4e0abbaafe0625883d4dd8cf843d6a9bb6650d195850f6f",
+      "afterSha256": "69ae177e5002092e044e1687a4d1cf2041e574de974292ed6537a066b5d702f9",
+      "reason": "Visible keyboard focus on cluster counts"
+    },
+    "src/passport-refresh.css": {
+      "beforeSha256": "d964895992a91ac3b1bd85c37aa46a1d6c30ed3181d2ac02e7dbdfaeec87f937",
+      "afterSha256": "249b8702963d5262b1793dea1491fad65fb5363de218698e0f70bf803a22c8a5",
+      "reason": "Equal-value CSS variables"
+    },
+    "src/research-tools.css": {
+      "beforeSha256": "b2b1b70789395c97815f166eeeb2444962a9f8ec3a097ae05c895eba71ab77da",
+      "afterSha256": "29be786989e7669d6e7d81aa2b978aa5aaabdeb21c2679f4569d8d5470a85f7e",
+      "reason": "Consistent toolbar font weights"
+    }
+  }
+}
