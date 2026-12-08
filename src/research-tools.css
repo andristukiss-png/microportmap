@@ -1,10 +1,10 @@
 .research-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:#5d7664}
 .research-toolbar select,.research-toolbar button{background:#fff;color:#27573f;border:1px solid #d4e3ce;border-radius:9px;padding:9px 11px;min-height:38px;font-size:12px}
-.research-toolbar button{font-weight:720;cursor:pointer}.research-toolbar button:hover{background:#e8f4e2}
+.research-toolbar button{font-weight:700;cursor:pointer}.research-toolbar button:hover{background:#e8f4e2}
 #research-count{font-weight:700;margin-left:auto;color:#34664d}
 .research-caveat{margin:5px 0 15px;font-size:11px;color:#6d7c70;line-height:1.55}
 .research-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:9px 0}
-.research-toggle,.research-reset{border:1px solid #b8d8b5;background:#eaf3e5;color:#285b40;border-radius:9px;padding:6px 12px;cursor:pointer;font-size:11px;font-weight:750}
+.research-toggle,.research-reset{border:1px solid #b8d8b5;background:#eaf3e5;color:#285b40;border-radius:9px;padding:6px 12px;cursor:pointer;font-size:11px;font-weight:700}
 .research-toggle[aria-pressed=true]{background:#d3f38e}.research-toggle:disabled{opacity:.46;cursor:not-allowed}
 .research-source-label{font-size:10px;color:#687b6c;background:#f2f5ed;border-radius:6px;padding:5px 8px}
 .research-panel{display:none;background:#fff;border:1px solid #dbe9d8;border-radius:14px;padding:17px;margin:0 0 14px;box-shadow:0 8px 25px #1d493314}

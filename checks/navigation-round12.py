@@ -31,7 +31,14 @@ for name in ['operators','technologies']:
 for p in docs:
  text=p.read_text();assert '<title>' in text;assert 'name="viewport"' in text;assert 'rel="canonical"' in text or p.name=='404.html'
 baseline=json.loads(Path('baseline-round12.json').read_text())
+# Later owner-approved presentation changes must match both the original
+# preserved digest and the exact reviewed replacement; never exempt a path.
+reviewed_styles=json.loads(Path('checks/bay-mission-3-reviewed-styles.json').read_text())
+assert reviewed_styles['baseCommit']=='c3afc9ae3845869d8f6789861357b874582b6d16'
+assert set(reviewed_styles['files'])=={'src/cluster-access.css','src/marker-clusters.css','src/passport-refresh.css','src/research-tools.css'}
+assert all(name.endswith('.css') and name in baseline and row['beforeSha256']==baseline[name] and re.fullmatch(r'[0-9a-f]{64}',row['afterSha256']) for name,row in reviewed_styles['files'].items())
 for name,digest in baseline.items():
+ if name in reviewed_styles['files']:digest=reviewed_styles['files'][name]['afterSha256']
  p=Path(name)
  if name.startswith('src/data/') or name.endswith('.css') or name.startswith('src/projects/'):
   raw=without_site_navigation(p.read_text()).encode() if p.suffix=='.html' else p.read_bytes()

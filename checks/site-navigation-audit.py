@@ -1,7 +1,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,parse_qs
-import hashlib,json,re
+import hashlib,json,re,subprocess
 from site_navigation_support import CSS_LINK,without_site_navigation
 class Doc(HTMLParser):
  def __init__(self):super().__init__();self.ids=[];self.rails=0;self.cards=[];self.active=[];self.all_links=[];self.nav_links=[];self.in_rail=False;self.rail_depth=0
@@ -57,6 +57,16 @@ assert 'position:fixed' in css and 'scroll-padding-bottom' in css
 colors=lambda text:{v.lower() for v in re.findall(r'#[a-fA-F0-9]{3,8}\b',text)}
 prior_colors=''.join(p.read_text() for p in root.rglob('*') if p.is_file() and p.suffix in ['.css','.html'] and p.name!='site-navigation.css')
 assert colors(css)<=colors(prior_colors)
+# Owner-reviewed later script changes are pinned to both prior and new bytes.
+# The historical round-25 baseline, earlier overrides and every other guard stay intact.
+bay_review=json.loads(Path('checks/bay-mission-2-reviewed-scripts.json').read_text())
+assert bay_review['baseCommit']=='c3afc9ae3845869d8f6789861357b874582b6d16'
+bay_scripts=bay_review['files']
+assert set(bay_scripts)=={"src/directory-json-export.js","src/evidence-input.js","src/legacy-browse.js","src/research-quality.js","src/research-search.js"}
+bay_styles=json.loads(Path('checks/bay-mission-3-reviewed-styles.json').read_text())
+assert bay_styles['baseCommit']==bay_review['baseCommit']
+assert set(bay_styles['files'])=={'src/cluster-access.css','src/marker-clusters.css','src/passport-refresh.css','src/research-tools.css'}
+assert set(bay_styles['files']).isdisjoint(bay_scripts)
 for path,digest in baseline.items():
  # Lookup and directory scripts were intentionally revised; pin reviewed bytes
  # while retaining the original baseline for every other file.
@@ -73,9 +83,21 @@ for path,digest in baseline.items():
  if path=='src/directory.js':digest='e118a6d4b377a8ab07177bb6c70e6e6e3009359249f1337423469e65de07291f'
  if path=='src/directory-json-export.js':digest='506267611a9a6460599069eb0220d908654b4dd618b8a142fae78bde95545295'
  if path=='src/correction-prefill.js':digest='4db3cea46f3e76526e18db05fc7dd3343808b225b20379056412bde693b63fba'
+ if path in bay_scripts:
+  approved=bay_scripts[path]
+  assert approved['beforeSha256']==digest,path
+  assert re.fullmatch(r'[0-9a-f]{64}',approved['afterSha256']),path
+  digest=approved['afterSha256']
+ if path in bay_styles['files']:
+  approved=bay_styles['files'][path]
+  assert approved['beforeSha256']==digest,path
+  assert re.fullmatch(r'[0-9a-f]{64}',approved['afterSha256']),path
+  digest=approved['afterSha256']
  p=Path(path)
  if p.suffix!='.html':
   content=p.read_bytes()
   assert hashlib.sha256(content).hexdigest()==digest,path
+subprocess.run(['node','checks/bay-mission-2.cjs'],check=True)
+subprocess.run(['node','checks/bay-mission-3.cjs'],check=True)
 Path('checks/site-navigation-results.json').write_text(json.dumps({'pages':len(results),'passed':len(results),'projectCycle':50,'sourceFileCount':len([p for p in root.rglob('*') if p.is_file()]),'tests':results,'unverified':['Actual mobile/device rendering']},indent=2)+'\n')
 print('PASS: 72 pages, one fixed rail + four internal banners each, active states, no self-card links, 50-project discovery cycle, reviewed privacy/cookie copy and original project/data/CSS preserved')
